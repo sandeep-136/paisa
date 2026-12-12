@@ -44,9 +44,10 @@ select,input[type=search],input[type=number],textarea{border:1px solid var(--lin
 table.tx{width:100%;border-collapse:collapse;font-size:14px}
 table.tx td{padding:9px 4px;border-bottom:1px solid var(--line);vertical-align:middle}
 table.tx tr:last-child td{border-bottom:0}
-td.d{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;font-size:13px;width:64px}
-td.desc{word-break:break-word}
-td.cat select{padding:4px 6px;font-size:12px;border-radius:6px}
+td.d{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;font-size:13px;width:56px}
+td.desc{word-break:normal;overflow-wrap:break-word;min-width:96px}
+td.cat{white-space:nowrap;width:1%}
+td.cat select{padding:4px 6px;font-size:12px;border-radius:6px;max-width:112px}
 td.amt{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
 td.amt.in{color:var(--ok)}
 .bform .brow-form{display:grid;grid-template-columns:1fr 120px;gap:10px;align-items:center;padding:6px 0}
@@ -58,6 +59,13 @@ td.amt.in{color:var(--ok)}
 .result .ok{color:var(--ok);font-size:14px;margin:8px 0 0}
 textarea{width:100%;margin-top:6px;font-family:ui-monospace,Menlo,monospace;font-size:13px}
 .foot{padding:14px 16px 34px;text-align:center;color:var(--muted);font-size:13px}
+@media(max-width:639px){
+  table.tx td{padding:9px 2px}
+  td.d{width:48px;font-size:12px}
+  td.desc{font-size:14px;min-width:92px}
+  td.cat select{font-size:11px;padding:3px 4px;max-width:108px}
+  td.amt{font-size:14px}
+}
 @media(min-width:640px){
   .bar{flex-direction:row;align-items:center;justify-content:space-between}
   .stats{grid-template-columns:repeat(4,1fr)}
