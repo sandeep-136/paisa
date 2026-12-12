@@ -1,5 +1,6 @@
 :root{--ink:#15181d;--muted:#5d6570;--line:#e3e6ea;--bg:#f6f7f9;--card:#fff;--accent:#0f5c4a;--warn:#a8412a;--ok:#1f6b45}
 *{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 a{color:var(--accent);text-decoration:none}
 .wrap{max-width:960px;margin:0 auto;padding:0 16px}
