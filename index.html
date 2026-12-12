@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paisa: where the month's money went</title>
+<meta name="description" content="Import a bank statement CSV, see where the month went: spend by category, budgets against what you actually spent, and a month-by-month view. Everything stays in this browser.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#/summary">Paisa</a>
+    <nav id="nav">
+      <a href="#/summary" data-screen="summary">Summary</a>
+      <a href="#/transactions" data-screen="transactions">Transactions</a>
+      <a href="#/budgets" data-screen="budgets">Budgets</a>
+      <a href="#/settings" data-screen="settings">Import</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <section id="screen-summary" class="screen">
+    <div class="head">
+      <h1 id="summary-title">This month</h1>
+      <select id="month" aria-label="Month"></select>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="panel">
+      <h2>Where it went</h2>
+      <div id="bars" class="bars"></div>
+    </div>
+    <div class="panel">
+      <h2>Budgets</h2>
+      <div id="budgetlist" class="budgets"></div>
+      <p class="muted" id="budgethint"></p>
+    </div>
+    <div class="panel">
+      <h2>Biggest single spends</h2>
+      <ul id="biggest" class="big"></ul>
+    </div>
+  </section>
+
+  <section id="screen-transactions" class="screen" hidden>
+    <div class="head">
+      <h1>Transactions</h1>
+      <input id="q" type="search" placeholder="Search description" aria-label="Search">
+    </div>
+    <div class="filters">
+      <select id="fmonth" aria-label="Filter by month"></select>
+      <select id="fcat" aria-label="Filter by category"></select>
+    </div>
+    <div class="panel"><div id="txlist"></div></div>
+    <p class="muted">Change a category with the menu on the row. It saves immediately and the summary follows.</p>
+  </section>
+
+  <section id="screen-budgets" class="screen" hidden>
+    <div class="head"><h1>Budgets</h1></div>
+    <p class="muted">Set a monthly limit per category. Leave a box empty to remove that budget.</p>
+    <div class="panel"><div id="budgetform" class="bform"></div>
+      <button class="btn primary" id="savebudgets">Save budgets</button>
+    </div>
+  </section>
+
+  <section id="screen-settings" class="screen" hidden>
+    <div class="head"><h1>Import and export</h1></div>
+    <div class="panel">
+      <h2>Bank statement CSV</h2>
+      <p class="muted">Columns are found by name, so order does not matter: a date column, a description or narration column, and either an amount column or separate debit and credit columns. Dates can be 2026-11-01, 01/11/2026 or 01-11-2026.</p>
+      <label class="drop" for="csvfile">
+        <input id="csvfile" type="file" accept=".csv,text/csv" hidden>
+        <span>Choose a CSV file</span>
+      </label>
+      <div id="importresult" class="result"></div>
+      <p class="muted">Or paste rows here:</p>
+      <textarea id="csvtext" rows="5" placeholder="Date,Description,Amount&#10;01/11/2026,Swiggy,-245.50"></textarea>
+      <button class="btn" id="importtext">Import pasted rows</button>
+    </div>
+    <div class="panel">
+      <h2>Sample data</h2>
+      <p class="muted">A fictional month of spending, so the screens are not empty on a first visit. It is invented data, not anyone's statement.</p>
+      <button class="btn" id="sample">Load the sample month</button>
+    </div>
+    <div class="panel">
+      <h2>Your data</h2>
+      <p class="muted">Everything lives in this browser's storage. Nothing is sent anywhere, and there is no account. Export a file to keep a copy or move to another device.</p>
+      <button class="btn" id="exportbtn">Export everything as JSON</button>
+      <button class="btn danger" id="resetbtn">Delete everything</button>
+    </div>
+  </section>
+</main>
+<footer class="wrap foot"><p>A project by Sandeep Sagar</p></footer>
+<script>
+window.addEventListener("error", (e) => { document.title = "ERR: " + e.message; });
+window.addEventListener("unhandledrejection", (e) => { document.title = "REJ: " + (e.reason && (e.reason.message || e.reason)); });
+</script>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>
