@@ -6,7 +6,7 @@ biggest single spends.
 
 Live: https://sandeep-136.github.io/paisa/
 
-## What it is, and what it is not
+## What it is
 
 A money tracker that keeps everything in the browser. There is no server, no
 account and no upload: the CSV you pick is read in the page, the rows go into
@@ -22,6 +22,16 @@ and the Import screen says so.
 
 If the browser refuses local storage (private windows, some locked-down
 settings), the app says so and keeps working for that session without saving.
+
+## How to run it
+
+Open https://sandeep-136.github.io/paisa/, or serve the folder and open it in a browser. The page uses ES modules, so opening the file directly from disk will not work:
+
+```bash
+python3 -m http.server 8000   # http://localhost:8000
+```
+
+The tests run with Node's built-in runner (see Tests below).
 
 ## Screens
 
@@ -56,6 +66,13 @@ node --test tests/core.test.js tests/api.test.js
 credit columns, rows without a header), categorising, monthly aggregation and
 shares, budget maths including overspend, and every API route including
 idempotent import, filters, edits, export and reset.
+
+## Limits
+
+- One browser profile only. There is no account, no server and no sync: moving to another device means exporting the file and importing it there.
+- If the browser refuses local storage, the app says so and works for that session without saving.
+- Import expects the columns described above. A file without a date column and an amount, debit or credit column is counted and skipped, not guessed at.
+- Budgets and categories are whatever you set; nothing is inferred from the description beyond the category rules you write.
 
 ## Layout
 
